@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Photofilms – Award-winning Wedding & Portrait Photographer in Vadodara. Timeless photography for your most precious moments.">
+<meta name="keywords" content="photographer in Vadodara, wedding photographer Vadodara, pre-wedding shoot Vadodara, maternity photography, event photographer Gujarat">
+<title>Photofilms | Photographer in Vadodara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ivory:   #fdf8f2;
+  --warm:    #f5ece0;
+  --blush:   #e8cfc0;
+  --terracotta: #c4714a;
+  --terra-light: #e8a882;
+  --brown:   #2c1a0e;
+  --brown-mid: #5c3d28;
+  --muted:   #9e8272;
+  --border:  rgba(196,113,74,0.18);
+  --shadow:  0 20px 60px rgba(44,26,14,0.12);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--ivory);
+  color: var(--brown);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom cursor */
+#cursor {
+  width: 10px; height: 10px;
+  background: var(--terracotta);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform .1s, width .3s, height .3s, background .3s;
+}
+#cursor-ring {
+  width: 36px; height: 36px;
+  border: 1px solid var(--terracotta);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: left .12s ease, top .12s ease, width .3s, height .3s;
+  opacity: .6;
+}
+body:has(a:hover) #cursor { width: 16px; height: 16px; background: var(--terra-light); }
+body:has(a:hover) #cursor-ring { width: 50px; height: 50px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  padding: 1.8rem 4rem;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background .4s, padding .4s, box-shadow .4s;
+}
+nav.scrolled {
+  background: rgba(253,248,242,.94);
+  backdrop-filter: blur(16px);
+  padding: 1.1rem 4rem;
+  box-shadow: 0 1px 0 var(--border);
+}
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--brown);
+  text-decoration: none;
+  letter-spacing: .04em;
+}
+.logo span { color: var(--terracotta); font-style: italic; font-weight: 400; }
+.nav-links { display: flex; gap: 2.8rem; list-style: none; align-items: center; }
+.nav-links a {
+  font-size: .78rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--brown-mid);
+  text-decoration: none;
+  font-weight: 400;
+  transition: color .2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -3px; left: 0;
+  width: 0; height: 1px;
+  background: var(--terracotta);
+  transition: width .3s;
+}
+.nav-links a:hover { color: var(--terracotta); }
+.nav-links a:hover::after { width: 100%; }
+.nav-book {
+  padding: .65rem 1.8rem;
+  background: var(--terracotta);
+  color: var(--ivory) !important;
+  border-radius: 2px;
+}
+.nav-book::after { display: none !important; }
+.nav-book:hover { background: var(--brown-mid) !important; color: var(--ivory) !important; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 201; }
+.hamburger span { display: block; width: 26px; height: 1.5px; background: var(--brown); transition: all .3s; border-radius: 2px; }
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* ── MOBILE MENU ── */
+.mobile-overlay {
+  position: fixed; inset: 0; z-index: 190;
+  background: var(--ivory);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 2rem;
+  opacity: 0; pointer-events: none;
+  transform: translateY(-20px);
+  transition: opacity .35s, transform .35s;
+}
+.mobile-overlay.open { opacity: 1; pointer-events: all; transform: translateY(0); }
+.mobile-overlay a {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  font-style: italic;
+  color: var(--brown);
+  text-decoration: none;
+  transition: color .2s;
+}
+.mobile-overlay a:hover { color: var(--terracotta); }
+
+/* ── HERO ── */
+.hero {
+  height: 100vh;
+  min-height: 700px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+}
+/* Fullscreen slider */
+.hero-slides {
+  position: absolute; inset: 0;
+  display: flex; transition: none;
+}
+.hero-slide {
+  position: absolute; inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+.hero-slide.active { opacity: 1; }
+.hero-slide::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(44,26,14,.55) 0%,
+    rgba(44,26,14,.2) 50%,
+    rgba(44,26,14,.1) 100%
+  );
+}
+.hero-slide-1 { background-image: url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1800&q=90'); }
+.hero-slide-2 { background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1800&q=90'); }
+.hero-slide-3 { background-image: url('https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=1800&q=90'); }
+.hero-slide-4 { background-image: url('https://images.unsplash.com/photo-1606800052052-a08af7148866?w=1800&q=90'); }
+
+.hero-content {
+  position: relative; z-index: 10;
+  display: flex; flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 7vw 7vh;
+  width: 100%;
+}
+.hero-eyebrow {
+  font-size: .72rem;
+  letter-spacing: .35em;
+  text-transform: uppercase;
+  color: rgba(253,248,242,.75);
+  margin-bottom: 1.4rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.hero-eyebrow::before { content: ''; display: block; width: 40px; height: 1px; background: var(--terra-light); }
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.5rem, 8vw, 7.5rem);
+  font-weight: 400;
+  line-height: 1.0;
+  color: var(--ivory);
+  margin-bottom: 2rem;
+  max-width: 700px;
+}
+.hero-title em { font-style: italic; color: var(--terra-light); }
+.hero-meta {
+  display: flex; align-items: center; gap: 3rem;
+  flex-wrap: wrap;
+}
+.hero-sub {
+  font-size: .92rem;
+  color: rgba(253,248,242,.72);
+  line-height: 1.8;
+  max-width: 360px;
+}
+.hero-actions { display: flex; gap: 1rem; }
+.btn-light {
+  padding: .9rem 2.5rem;
+  background: var(--ivory);
+  color: var(--brown);
+  font-size: .78rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background .25s, transform .2s;
+  border-radius: 2px;
+}
+.btn-light:hover { background: var(--warm); transform: translateY(-2px); }
+.btn-ghost {
+  padding: .9rem 2.5rem;
+  border: 1px solid rgba(253,248,242,.5);
+  color: var(--ivory);
+  font-size: .78rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: border-color .25s, background .25s;
+  border-radius: 2px;
+}
+.btn-ghost:hover { border-color: var(--ivory); background: rgba(253,248,242,.1); }
+
+/* Slide indicators */
+.hero-dots {
+  position: absolute; bottom: 2.5rem; right: 7vw;
+  display: flex; gap: .6rem; z-index: 10;
+}
+.hero-dot {
+  width: 28px; height: 2px;
+  background: rgba(253,248,242,.35);
+  cursor: pointer; transition: background .3s, width .3s;
+}
+.hero-dot.active { background: var(--terra-light); width: 52px; }
+
+/* Slide counter */
+.hero-counter {
+  position: absolute; right: 7vw; top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  font-family: 'Playfair Display', serif;
+  font-size: .8rem;
+  color: rgba(253,248,242,.5);
+  writing-mode: vertical-rl;
+  letter-spacing: .2em;
+  display: flex; align-items: center; gap: .6rem;
+}
+.hero-counter span { color: var(--terra-light); font-size: 1.3rem; font-weight: 400; }
+
+/* ── INTRO BAND ── */
+.intro-band {
+  background: var(--terracotta);
+  overflow: hidden;
+  padding: 1.2rem 0;
+}
+.marquee-track {
+  display: flex; gap: 4rem;
+  animation: marquee 18s linear infinite;
+  width: max-content;
+}
+.marquee-track span {
+  font-family: 'Playfair Display', serif;
+  font-size: .85rem;
+  font-style: italic;
+  color: rgba(253,248,242,.8);
+  letter-spacing: .15em;
+  white-space: nowrap;
+  display: flex; align-items: center; gap: 4rem;
+}
+.marquee-track span::after { content: '✦'; color: var(--terra-light); }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ── ABOUT STRIP ── */
+.about-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 90vh;
+}
+.about-strip-img {
+  position: relative;
+  overflow: hidden;
+}
+.about-strip-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 8s ease;
+}
+.about-strip-img:hover img { transform: scale(1.04); }
+.about-strip-text {
+  background: var(--warm);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6rem 5rem;
+}
+.eyebrow {
+  font-size: .7rem;
+  letter-spacing: .35em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  display: flex; align-items: center; gap: .8rem;
+  margin-bottom: 1.8rem;
+  font-weight: 500;
+}
+.eyebrow::before { content: ''; display: block; width: 30px; height: 1px; background: var(--terracotta); }
+.big-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 3.5vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.18;
+  margin-bottom: 2rem;
+}
+.big-title em { font-style: italic; color: var(--terracotta); }
+.body-text {
+  font-size: .93rem;
+  line-height: 2.0;
+  color: var(--brown-mid);
+  margin-bottom: 1.4rem;
+}
+.about-numbers {
+  display: flex; gap: 3rem;
+  margin: 2.5rem 0;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--border);
+}
+.about-num-item { }
+.about-num-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.6rem;
+  font-weight: 400;
+  color: var(--terracotta);
+  line-height: 1;
+}
+.about-num-label {
+  font-size: .72rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: .3rem;
+}
+.btn-terra {
+  display: inline-block;
+  padding: .95rem 2.5rem;
+  background: var(--brown);
+  color: var(--ivory);
+  font-size: .78rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 2px;
+  transition: background .25s, transform .2s;
+  align-self: flex-start;
+}
+.btn-terra:hover { background: var(--terracotta); transform: translateY(-2px); }
+
+/* ── PORTFOLIO ── */
+#portfolio { padding: 6rem 0; }
+.container { max-width: 1300px; margin: 0 auto; padding: 0 4rem; }
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 3.5rem;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+.tabs {
+  display: flex; gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.tab {
+  padding: .65rem 1.4rem;
+  font-size: .72rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+  border-right: 1px solid var(--border);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+}
+.tab:last-child { border-right: none; }
+.tab.active, .tab:hover { background: var(--terracotta); color: var(--ivory); }
+
+/* Masonry-style grid */
+.masonry {
+  columns: 3;
+  column-gap: 6px;
+}
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 6px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+.masonry-item img {
+  width: 100%;
+  display: block;
+  transition: transform .6s cubic-bezier(.25,.46,.45,.94);
+}
+.masonry-item:hover img { transform: scale(1.06); }
+.masonry-item .overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(44,26,14,.7) 0%, transparent 55%);
+  opacity: 0;
+  transition: opacity .35s;
+  display: flex; align-items: flex-end;
+  padding: 1.4rem;
+}
+.masonry-item:hover .overlay { opacity: 1; }
+.overlay-label {
+  font-size: .72rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--terra-light);
+}
+
+/* ── SERVICES ── */
+#services {
+  background: var(--brown);
+  padding: 7rem 0;
+}
+#services .eyebrow { color: var(--terra-light); }
+#services .eyebrow::before { background: var(--terra-light); }
+#services .big-title { color: var(--ivory); }
+.services-intro { max-width: 480px; margin-bottom: 4rem; }
+.services-intro .body-text { color: rgba(253,248,242,.55); }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(253,248,242,.08);
+}
+.service-card {
+  background: var(--brown);
+  padding: 3rem 2.5rem;
+  border-bottom: 2px solid transparent;
+  transition: background .3s, border-color .3s;
+  position: relative;
+  overflow: hidden;
+}
+.service-card::before {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 0;
+  background: linear-gradient(to top, rgba(196,113,74,.07), transparent);
+  transition: height .4s;
+}
+.service-card:hover { background: #3a2212; border-color: var(--terracotta); }
+.service-card:hover::before { height: 100%; }
+.service-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 400;
+  color: rgba(196,113,74,.2);
+  line-height: 1;
+  margin-bottom: 1.5rem;
+  transition: color .3s;
+}
+.service-card:hover .service-num { color: rgba(196,113,74,.4); }
+.service-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--ivory);
+  margin-bottom: .8rem;
+}
+.service-desc { font-size: .85rem; line-height: 1.85; color: rgba(253,248,242,.5); }
+.service-icon-wrap {
+  width: 42px; height: 42px;
+  background: rgba(196,113,74,.15);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+  transition: background .3s;
+}
+.service-card:hover .service-icon-wrap { background: rgba(196,113,74,.3); }
+
+/* ── FEATURED WORK SPLIT ── */
+.featured-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.featured-panel {
+  position: relative;
+  min-height: 600px;
+  overflow: hidden;
+}
+.featured-panel img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .8s ease;
+}
+.featured-panel:hover img { transform: scale(1.05); }
+.featured-panel-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(44,26,14,.8) 0%, transparent 60%);
+  padding: 3rem;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.featured-tag {
+  font-size: .68rem;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--terra-light);
+  margin-bottom: .6rem;
+}
+.featured-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ivory);
+}
+
+/* ── TESTIMONIALS ── */
+#testimonials { padding: 7rem 0; background: var(--warm); }
+.testimonial-carousel {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 2rem;
+  margin-top: 4rem;
+}
+.tcard {
+  background: var(--ivory);
+  padding: 2.8rem 2.5rem;
+  border-radius: 4px;
+  box-shadow: 0 8px 40px rgba(44,26,14,.07);
+  position: relative;
+  transition: transform .3s, box-shadow .3s;
+}
+.tcard:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.tcard-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--terracotta);
+  opacity: .25;
+  position: absolute;
+  top: 1.2rem; left: 2rem;
+  font-style: italic;
+}
+.tcard-stars { color: var(--terracotta); font-size: .95rem; letter-spacing: .1em; margin-bottom: 1.3rem; }
+.tcard-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  line-height: 1.75;
+  color: var(--brown);
+  margin-bottom: 1.8rem;
+}
+.tcard-divider { width: 36px; height: 1px; background: var(--blush); margin-bottom: 1.2rem; }
+.tcard-name { font-size: .78rem; font-weight: 500; color: var(--brown); letter-spacing: .08em; }
+.tcard-event { font-size: .74rem; color: var(--muted); margin-top: .25rem; }
+
+/* ── PROCESS ── */
+#process { padding: 7rem 0; }
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 2rem;
+  margin-top: 4rem;
+  position: relative;
+}
+.process-steps::before {
+  content: '';
+  position: absolute;
+  top: 2.2rem; left: 0; right: 0;
+  height: 1px;
+  background: var(--border);
+}
+.step { position: relative; padding-top: 5rem; }
+.step-num {
+  position: absolute;
+  top: 0; left: 0;
+  width: 44px; height: 44px;
+  background: var(--terracotta);
+  color: var(--ivory);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 400;
+  z-index: 2;
+}
+.step-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin-bottom: .8rem;
+}
+.step-desc { font-size: .85rem; line-height: 1.85; color: var(--brown-mid); }
+
+/* ── CONTACT ── */
+#contact { background: var(--ivory); padding: 7rem 0; }
+.contact-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 6rem;
+  align-items: start;
+}
+.contact-left .body-text { margin-bottom: 2.5rem; }
+.cinfo { margin-bottom: 1.6rem; }
+.cinfo-label {
+  font-size: .68rem;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: .3rem;
+}
+.cinfo-val {
+  font-size: 1rem;
+  color: var(--brown);
+  font-weight: 400;
+}
+.cinfo-val a { color: var(--terracotta); text-decoration: none; }
+.cinfo-val a:hover { text-decoration: underline; }
+.wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  margin-top: 2rem;
+  padding: 1rem 2rem;
+  background: #25d366;
+  color: #fff;
+  font-size: .8rem;
+  letter-spacing: .1em;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: background .2s, transform .2s;
+}
+.wa-btn:hover { background: #1aa851; transform: translateY(-2px); }
+/* form */
+.form-field { margin-bottom: 1.6rem; }
+.form-field label {
+  display: block;
+  font-size: .68rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: .55rem;
+}
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  background: var(--warm);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--brown);
+  padding: .9rem 1.2rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .9rem;
+  font-weight: 300;
+  outline: none;
+  transition: border-color .2s, background .2s;
+  -webkit-appearance: none;
+}
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: var(--terracotta);
+  background: var(--ivory);
+}
+.form-field select option { background: var(--ivory); color: var(--brown); }
+.form-field textarea { resize: vertical; min-height: 120px; }
+.form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.btn-submit-form {
+  width: 100%;
+  padding: 1.1rem;
+  background: var(--brown);
+  color: var(--ivory);
+  font-family: 'DM Sans', sans-serif;
+  font-size: .78rem;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background .25s, transform .2s;
+}
+.btn-submit-form:hover { background: var(--terracotta); transform: translateY(-2px); }
+.submit-note {
+  text-align: center;
+  font-size: .75rem;
+  color: var(--muted);
+  margin-top: .8rem;
+}
+
+/* ── MAP ── */
+.map-bar {
+  height: 300px;
+  background:
+    url('https://images.unsplash.com/photo-1524661135-423995f22d0b?w=1600&q=80') center/cover;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.map-bar::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(44,26,14,.55);
+}
+.map-card {
+  position: relative; z-index: 2;
+  background: var(--ivory);
+  padding: 2.5rem 3rem;
+  text-align: center;
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+}
+.map-card strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  display: block;
+  color: var(--brown);
+  margin-bottom: .4rem;
+}
+.map-card p { font-size: .85rem; color: var(--muted); margin-bottom: 1.2rem; }
+.map-link {
+  font-size: .75rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: .5rem;
+  transition: gap .2s;
+}
+.map-link:hover { gap: .9rem; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--brown);
+  padding: 4rem 0 2rem;
+}
+.footer-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3rem;
+  margin-bottom: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(253,248,242,.1);
+}
+.footer-brand .logo { color: var(--ivory); font-size: 1.6rem; }
+.footer-brand .logo span { color: var(--terra-light); }
+.footer-tagline { font-size: .82rem; color: rgba(253,248,242,.4); margin-top: .5rem; line-height: 1.7; max-width: 220px; }
+.footer-col h4 {
+  font-size: .68rem;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.2rem;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .7rem; }
+.footer-col ul li a {
+  font-size: .85rem;
+  color: rgba(253,248,242,.55);
+  text-decoration: none;
+  transition: color .2s;
+}
+.footer-col ul li a:hover { color: var(--terra-light); }
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: .75rem;
+  color: rgba(253,248,242,.3);
+}
+
+/* ── REVEAL ANIMATIONS ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .75s ease, transform .75s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: .1s; }
+.reveal-delay-2 { transition-delay: .2s; }
+.reveal-delay-3 { transition-delay: .3s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  nav { padding: 1.4rem 2rem; }
+  nav.scrolled { padding: .9rem 2rem; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .container { padding: 0 2rem; }
+  .about-strip { grid-template-columns: 1fr; }
+  .about-strip-img { height: 55vw; min-height: 300px; }
+  .about-strip-text { padding: 4rem 2.5rem; }
+  .services-grid { grid-template-columns: repeat(2,1fr); }
+  .featured-split { grid-template-columns: 1fr; }
+  .featured-panel { min-height: 400px; }
+  .testimonial-carousel { grid-template-columns: 1fr; gap: 1.2rem; }
+  .process-steps { grid-template-columns: 1fr 1fr; }
+  .process-steps::before { display: none; }
+  .contact-wrap { grid-template-columns: 1fr; gap: 3rem; }
+  .masonry { columns: 2; }
+  .hero-counter { display: none; }
+}
+@media (max-width: 640px) {
+  .container { padding: 0 1.4rem; }
+  .hero-title { font-size: 3rem; }
+  .hero-content { padding: 0 5vw 6vh; }
+  .hero-meta { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  .services-grid { grid-template-columns: 1fr; }
+  .masonry { columns: 1; }
+  .about-numbers { gap: 2rem; flex-wrap: wrap; }
+  .process-steps { grid-template-columns: 1fr; }
+  .section-head { flex-direction: column; align-items: flex-start; }
+  .form-2col { grid-template-columns: 1fr; }
+  .footer-top { flex-direction: column; }
+  body { cursor: auto; }
+  #cursor, #cursor-ring { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="logo" href="#">Photo<span>films</span></a>
+  <ul class="nav-links">
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact" class="nav-book">Book Now</a></li>
+  </ul>
+  <div class="hamburger" id="ham" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-overlay" id="mobileOverlay">
+  <a href="#portfolio" onclick="toggleMenu()">Portfolio</a>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#testimonials" onclick="toggleMenu()">Reviews</a>
+  <a href="#process" onclick="toggleMenu()">Process</a>
+  <a href="#contact" onclick="toggleMenu()">Book Now</a>
+</div>
+
+<!-- HERO SLIDER -->
+<section class="hero" id="home">
+  <div class="hero-slides">
+    <div class="hero-slide hero-slide-1 active"></div>
+    <div class="hero-slide hero-slide-2"></div>
+    <div class="hero-slide hero-slide-3"></div>
+    <div class="hero-slide hero-slide-4"></div>
+  </div>
+  <div class="hero-counter"><span id="slideNum">01</span> / 04</div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Vadodara, Gujarat · Est. 2016</p>
+    <h1 class="hero-title">
+      We Frame<br>Your <em>Forever</em><br>Moments
+    </h1>
+    <div class="hero-meta">
+      <p class="hero-sub">Award-winning photography for weddings, pre-weddings, events & maternity in Vadodara and across Gujarat.</p>
+      <div class="hero-actions">
+        <a href="#portfolio" class="btn-light">View Portfolio</a>
+        <a href="#contact" class="btn-ghost">Book a Session</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-dots" id="heroDots">
+    <div class="hero-dot active" onclick="goSlide(0)"></div>
+    <div class="hero-dot" onclick="goSlide(1)"></div>
+    <div class="hero-dot" onclick="goSlide(2)"></div>
+    <div class="hero-dot" onclick="goSlide(3)"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="intro-band">
+  <div class="marquee-track">
+    <span>Wedding Photography</span>
+    <span>Pre-Wedding Shoots</span>
+    <span>Maternity Portraits</span>
+    <span>Event Coverage</span>
+    <span>Cinematic Films</span>
+    <span>Vadodara's Best</span>
+    <span>Wedding Photography</span>
+    <span>Pre-Wedding Shoots</span>
+    <span>Maternity Portraits</span>
+    <span>Event Coverage</span>
+    <span>Cinematic Films</span>
+    <span>Vadodara's Best</span>
+  </div>
+</div>
+
+<!-- ABOUT STRIP -->
+<div class="about-strip" id="about">
+  <div class="about-strip-img reveal">
+    <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=900&q=85" alt="Photofilms behind the scenes" loading="lazy">
+  </div>
+  <div class="about-strip-text">
+    <div class="eyebrow reveal">Our Story</div>
+    <h2 class="big-title reveal">The People Behind<br>the <em>Lens</em></h2>
+    <p class="body-text reveal">We are <strong>Photofilms</strong> — a passionate team of visual storytellers based in Vadodara. For over 8 years, we've been crafting emotional, timeless imagery that captures the heart of every moment.</p>
+    <p class="body-text reveal">From intimate home ceremonies to grand destination weddings across Gujarat — we blend into your world so every photo feels genuine, never staged.</p>
+    <div class="about-numbers reveal">
+      <div class="about-num-item">
+        <div class="about-num-val">500+</div>
+        <div class="about-num-label">Weddings</div>
+      </div>
+      <div class="about-num-item">
+        <div class="about-num-val">8+</div>
+        <div class="about-num-label">Years</div>
+      </div>
+      <div class="about-num-item">
+        <div class="about-num-val">4.9★</div>
+        <div class="about-num-label">Rating</div>
+      </div>
+    </div>
+    <a href="#contact" class="btn-terra reveal">Book Your Session</a>
+  </div>
+</div>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow reveal">Portfolio</div>
+        <h2 class="big-title reveal">Stories We've <em>Told</em></h2>
+      </div>
+      <div class="tabs reveal" id="tabBar">
+        <button class="tab active" data-filter="all">All</button>
+        <button class="tab" data-filter="wedding">Weddings</button>
+        <button class="tab" data-filter="pre">Pre-Wedding</button>
+        <button class="tab" data-filter="event">Events</button>
+        <button class="tab" data-filter="maternity">Maternity</button>
+      </div>
+    </div>
+
+    <div class="masonry reveal" id="masonry">
+      <div class="masonry-item" data-cat="wedding">
+        <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=700&q=85" alt="Wedding ceremony Vadodara" loading="lazy">
+        <div class="overlay"><span class="overlay-label">Wedding Ceremony</span></div>
+      </div>
+      <div class="masonry-item" data-cat="pre">
+        <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=700&q=85" alt="Pre-wedding shoot" loading="lazy">
+        <div class="overlay"><span class="overlay-label">Pre-Wedding</span></div>
+      </div>
+      <div class="masonry-item" data-cat="wedding">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700&q=85" alt="Wedding couple" loading="lazy">
+        <div class="overlay"><span class="overlay-label">Wedding</span></div>
+      </div>
+      <div class="masonry-item" data-cat="maternity">
+        <img src="https://images.unsplash.com/photo-1518803194621-27188ba362c9?w=700&q=85" alt="Maternity photography" loading="lazy">
+        <div class="overlay"><span class="overlay-label">Maternity</span></div>
+      </div>
+      <div class="masonry-item" data-cat="event">
+        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=700&q=85" alt="Event photography" loading="lazy">
+        <div class="overlay"><span class="overlay-label">Corporate Event</span></div>
+      </div>
+      <div class="masonry-item" data-cat="pre">
+        <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=700&q=85" alt="Pre-wedding outdoors" loading="lazy">
+        <div class="overlay"><span class="overlay-label">Pre-Wedding</span></div>
+      </div>
+      <div class="masonry-item" data-cat="wedding">
+        <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=700&q=85" alt="Wedding candid" loading="lazy">
+        <div class="overlay"><span class="overlay-label">Wedding Candid</span></div>
+      </div>
+      <div class="masonry-item" data-cat="maternity">
+        <img src="https://images.unsplash.com/photo-1493894473891-10fc1e5dbd22?w=700&q=85" alt="Newborn" loading="lazy">
+        <div class="overlay"><span class="overlay-label">Newborn</span></div>
+      </div>
+      <div class="masonry-item" data-cat="event">
+        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=700&q=85" alt="Celebration event" loading="lazy">
+        <div class="overlay"><span class="overlay-label">Celebration</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED SPLIT -->
+<div class="featured-split">
+  <div class="featured-panel">
+    <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=900&q=85" alt="Wedding film">
+    <div class="featured-panel-overlay">
+      <div class="featured-tag">Cinematic Films</div>
+      <div class="featured-title">Your Story, Beautifully Told</div>
+    </div>
+  </div>
+  <div class="featured-panel">
+    <img src="https://images.unsplash.com/photo-1518803194621-27188ba362c9?w=900&q=85" alt="Maternity session">
+    <div class="featured-panel-overlay">
+      <div class="featured-tag">Maternity & Newborn</div>
+      <div class="featured-title">The Glow of New Beginnings</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="services-intro">
+      <div class="eyebrow reveal">What We Offer</div>
+      <h2 class="big-title reveal">Crafted for Every <em>Occasion</em></h2>
+      <p class="body-text reveal">From the first glance to the last dance — we cover every chapter of your most precious days.</p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-icon-wrap">💍</div>
+        <div class="service-num">01</div>
+        <div class="service-title">Wedding Photography</div>
+        <p class="service-desc">Full-day coverage of your ceremonies, rituals, and celebrations. Every tear, laugh, and stolen glance preserved forever.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon-wrap">🌸</div>
+        <div class="service-num">02</div>
+        <div class="service-title">Pre-Wedding Shoots</div>
+        <p class="service-desc">Artistic outdoor or studio sessions capturing the chemistry of your love story, before the big day begins.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon-wrap">🎊</div>
+        <div class="service-num">03</div>
+        <div class="service-title">Events & Celebrations</div>
+        <p class="service-desc">Birthdays, pujas, corporate events, and milestone parties — we document every joyful frame.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon-wrap">🤰</div>
+        <div class="service-num">04</div>
+        <div class="service-title">Maternity & Newborn</div>
+        <p class="service-desc">Tender, glowing portraits of your expecting journey and your newest family member's very first moments.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon-wrap">🎬</div>
+        <div class="service-num">05</div>
+        <div class="service-title">Cinematic Videography</div>
+        <p class="service-desc">Highlight reels and full films that play like a movie — your love story, beautifully edited and scored.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon-wrap">👤</div>
+        <div class="service-num">06</div>
+        <div class="service-title">Portrait Sessions</div>
+        <p class="service-desc">Individual or family portraits for professional headshots, social media, or personal keepsakes you'll treasure.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="eyebrow reveal">Client Love</div>
+    <h2 class="big-title reveal">What Families <em>Say</em></h2>
+    <div class="testimonial-carousel">
+      <div class="tcard reveal reveal-delay-1">
+        <div class="tcard-quote">"</div>
+        <div class="tcard-stars">★★★★★</div>
+        <p class="tcard-text">The team at Photofilms captured our wedding in a way we never imagined possible. Every emotion, every detail — perfectly preserved. We cry watching the video every anniversary.</p>
+        <div class="tcard-divider"></div>
+        <div class="tcard-name">Priya & Rahul Sharma</div>
+        <div class="tcard-event">Wedding · March 2024 · Vadodara</div>
+      </div>
+      <div class="tcard reveal reveal-delay-2">
+        <div class="tcard-quote">"</div>
+        <div class="tcard-stars">★★★★★</div>
+        <p class="tcard-text">Our pre-wedding shoot was an absolute dream. They suggested the most beautiful locations and made us feel so at ease. The photos are more gorgeous than we ever hoped for!</p>
+        <div class="tcard-divider"></div>
+        <div class="tcard-name">Meera & Arjun Patel</div>
+        <div class="tcard-event">Pre-Wedding · January 2024</div>
+      </div>
+      <div class="tcard reveal reveal-delay-3">
+        <div class="tcard-quote">"</div>
+        <div class="tcard-stars">★★★★★</div>
+        <p class="tcard-text">Absolutely professional and so talented. My maternity photos are soft, ethereal, and beautiful. I treasure them more than anything. Highly recommend Photofilms to every expecting mother.</p>
+        <div class="tcard-divider"></div>
+        <div class="tcard-name">Sneha Mehta</div>
+        <div class="tcard-event">Maternity · November 2023</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div class="eyebrow reveal">How It Works</div>
+    <h2 class="big-title reveal">Our Simple <em>4-Step</em> Process</h2>
+    <div class="process-steps">
+      <div class="step reveal reveal-delay-1">
+        <div class="step-num">01</div>
+        <h3 class="step-title">Reach Out</h3>
+        <p class="step-desc">Fill the inquiry form or WhatsApp us. We'll respond within 24 hours to discuss your vision, date, and requirements.</p>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-num">02</div>
+        <h3 class="step-title">Consultation</h3>
+        <p class="step-desc">A relaxed in-person or video call to understand your story, location, mood, and the look you want to create.</p>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <div class="step-num">03</div>
+        <h3 class="step-title">The Shoot Day</h3>
+        <p class="step-desc">We show up prepared and fade into the background — capturing every real, unscripted emotion as it unfolds.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <h3 class="step-title">Delivery</h3>
+        <p class="step-desc">Edited photos delivered within 2–3 weeks via a private online gallery. Prints and albums available on request.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-wrap">
+      <div class="contact-left">
+        <div class="eyebrow reveal">Get in Touch</div>
+        <h2 class="big-title reveal">Let's Capture Your <em>Story</em></h2>
+        <p class="body-text reveal">We'd love to be part of your special day. Reach out and we'll get back to you within 24 hours. Every story deserves to be beautifully told.</p>
+        <div class="cinfo reveal">
+          <div class="cinfo-label">Studio</div>
+          <div class="cinfo-val">Photofilms Studio, Vadodara, Gujarat – 390001</div>
+        </div>
+        <div class="cinfo reveal">
+          <div class="cinfo-label">Phone / WhatsApp</div>
+          <div class="cinfo-val"><a href="tel:+919429184788">+91 94291 84788</a></div>
+        </div>
+        <div class="cinfo reveal">
+          <div class="cinfo-label">Instagram</div>
+          <div class="cinfo-val"><a href="https://instagram.com/photofilms" target="_blank">@photofilms</a></div>
+        </div>
+        <a href="https://wa.me/919429184788?text=Hi%21%20I%27d%20like%20to%20book%20a%20session%20with%20Photofilms." class="wa-btn reveal" target="_blank">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+      <div class="contact-right reveal">
+        <div class="form-2col">
+          <div class="form-field">
+            <label>Your Name</label>
+            <input type="text" placeholder="Priya Sharma">
+          </div>
+          <div class="form-field">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+91 99999 00000">
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Email Address</label>
+          <input type="email" placeholder="priya@email.com">
+        </div>
+        <div class="form-2col">
+          <div class="form-field">
+            <label>Service Required</label>
+            <select>
+              <option value="">Select a service…</option>
+              <option>Wedding Photography</option>
+              <option>Pre-Wedding Shoot</option>
+              <option>Maternity / Newborn</option>
+              <option>Events & Celebrations</option>
+              <option>Cinematic Videography</option>
+              <option>Portrait Session</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Event Date</label>
+            <input type="date">
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Tell Us About Your Event</label>
+          <textarea placeholder="Venue, number of guests, any special requests…"></textarea>
+        </div>
+        <button class="btn-submit-form" onclick="submitForm(this)">Send Inquiry →</button>
+        <p class="submit-note">We'll respond within 24 hours · No spam, ever.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="map-bar">
+  <div class="map-card">
+    <strong>📍 Photofilms Studio</strong>
+    <p>Vadodara, Gujarat, India — 390001</p>
+    <a href="https://maps.google.com/?q=Vadodara+Gujarat+India" target="_blank" class="map-link">
+      Open in Google Maps →
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">Photo<span>films</span></div>
+        <p class="footer-tagline">Capturing timeless moments across Vadodara and Gujarat since 2016.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Wedding Photography</a></li>
+          <li><a href="#services">Pre-Wedding Shoots</a></li>
+          <li><a href="#services">Maternity & Newborn</a></li>
+          <li><a href="#services">Events</a></li>
+          <li><a href="#services">Cinematic Films</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://instagram.com/photofilms" target="_blank">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">YouTube</a></li>
+          <li><a href="https://wa.me/919429184788" target="_blank">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Photofilms · Vadodara, Gujarat · All Rights Reserved</span>
+      <span>Made with ♥ for beautiful stories</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Custom cursor */
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX + 'px';
+  cur.style.top  = e.clientY + 'px';
+  ring.style.left = e.clientX + 'px';
+  ring.style.top  = e.clientY + 'px';
+});
+
+/* Nav scroll */
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* Mobile menu */
+function toggleMenu() {
+  document.getElementById('ham').classList.toggle('open');
+  document.getElementById('mobileOverlay').classList.toggle('open');
+}
+
+/* Hero slider */
+const slides = document.querySelectorAll('.hero-slide');
+const dots   = document.querySelectorAll('.hero-dot');
+const nums   = ['01','02','03','04'];
+let cur_slide = 0, timer;
+
+function goSlide(n) {
+  slides[cur_slide].classList.remove('active');
+  dots[cur_slide].classList.remove('active');
+  cur_slide = n;
+  slides[cur_slide].classList.add('active');
+  dots[cur_slide].classList.add('active');
+  document.getElementById('slideNum').textContent = nums[cur_slide];
+  clearInterval(timer);
+  timer = setInterval(() => goSlide((cur_slide + 1) % slides.length), 5000);
+}
+timer = setInterval(() => goSlide((cur_slide + 1) % slides.length), 5000);
+
+/* Portfolio filter */
+document.getElementById('tabBar').addEventListener('click', e => {
+  if (!e.target.classList.contains('tab')) return;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  e.target.classList.add('active');
+  const f = e.target.dataset.filter;
+  document.querySelectorAll('.masonry-item').forEach(item => {
+    const show = f === 'all' || item.dataset.cat === f;
+    item.style.display = show ? 'block' : 'none';
+    item.style.opacity = show ? '1' : '0';
+  });
+});
+
+/* Scroll reveal */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* Form submit */
+function submitForm(btn) {
+  btn.textContent = '✓ Inquiry Sent! We\'ll be in touch soon.';
+  btn.style.background = '#2e7d32';
+  setTimeout(() => {
+    btn.textContent = 'Send Inquiry →';
+    btn.style.background = '';
+  }, 4000);
+}
+</script>
+</body>
+</html>
